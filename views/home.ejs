@@ -1,0 +1,77 @@
+<style>
+ .hero {
+    text-align: center;
+    padding: 100px 20px 60px;
+  }
+
+  .hero h1 {
+    font-size: 60px;
+    font-weight: 800;
+    color: #1c1c2e;
+    margin: 0;
+  }
+
+  .hero span {
+    color: #4e73df;   /* blue highlight */
+  }
+   .search-box {
+    background: rgb(243, 239, 239);
+    width: 700px;
+    max-width: 90%;
+    margin-top: 50px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  .search-box input {
+    border: none;
+    outline: none;
+    padding: 15px;
+    font-size: 15px;
+    flex: 1;
+    border-radius: 50px;
+  }
+
+  .search-box button {
+    background: #4e73df;
+    border: none;
+    color:white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+  }
+
+  .search-box button:hover {
+    background: #2e59d9;
+  }
+</style>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('partial/topbar') %>
+ 
+  <div class="hero">
+    <h1>
+      Find your <span>dream career</span> now
+    </h1>
+       <form action="/search" method="GET" class="search-box">
+      <input type="text" name="keyword" placeholder="Job title, skills or company">
+      <input type="text" name="location" placeholder="Location">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+  </div>
+
+</body>
+</html>

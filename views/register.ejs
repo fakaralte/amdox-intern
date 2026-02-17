@@ -1,0 +1,152 @@
+
+  <style>
+     body {
+      font-family: Arial, sans-serif;
+     background: rgba(0, 0, 0, 0.09);
+      display: flex;
+      flex-direction: column;
+   
+      margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        width: 350px;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        margin: 50px auto;
+        }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .role-select {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+      height: 70px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4e73df;
+      border: none;
+      color: white;
+      font-size: 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2e59d9;
+    }
+    .role-select {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+
+.role-select input[type="radio"] {
+  display: none;
+}
+
+
+.role-select label {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #4e73df;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 0 5px;
+  background: white;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+
+.role-select input[type="radio"]:checked + label {
+  background: #4e73df;
+  color: white;
+}
+
+  </style>
+
+<html>
+<body>
+      <%- include('partial/topbar') %>
+
+ 
+  <div class="container">
+    <h2>Register</h2>
+
+  <div class="role-select">
+
+  <input type="radio" id="candidate" name="role" value="candidate"
+         onclick="showForm('candidate')" checked>
+  <label for="candidate">Candidate</label>
+
+  <input type="radio" id="employer" name="role" value="employer"
+         onclick="showForm('employer')">
+  <label for="employer">Employer</label>
+
+</div>
+
+
+   
+    <form id="candidateForm" action="/candidate/register" method="POST">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="text" name="phone" placeholder="Phone">
+      <input type="text" name="skills" placeholder="Skills (comma separated)">
+      <input type="text" name="resume" placeholder="Resume URL">
+      <button type="submit">Register as Candidate</button>
+    </form>
+
+
+    <form id="employerForm" action="/employer/register" method="POST" style="display: none;">
+      <input type="text" name="companyName" placeholder="Company Name" required>
+      <input type="email" name="email" placeholder="Company Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="text" name="companyWebsite" placeholder="Company Website">
+      <textarea name="companyDescription" placeholder="Company Description"></textarea>
+      <button type="submit">Register as Employer</button>
+    </form>
+  </div>
+
+  <script>
+    function showForm(role) {
+      const candidateForm = document.getElementById('candidateForm');
+      const employerForm = document.getElementById('employerForm');
+
+      if (role === 'candidate') {
+        candidateForm.style.display = 'block';
+        employerForm.style.display = 'none';
+      } else {
+        candidateForm.style.display = 'none';
+        employerForm.style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
